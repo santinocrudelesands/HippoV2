@@ -15,7 +15,7 @@ npm run build
 npm run demo:wiki
 ```
 
-The demo uses the built CLI to ingest and recall a fictional document. It checks what happens when the file stays the same and when a fact changes. This is a **real local Wiki operation** in a temporary workspace, not a simulated provider write. You don't need API keys, Docker, Ollama or OpenCode. It does not test Mem0 or Graphiti. [Read the verified run](HippoV2/examples/wiki-first/transcript.txt) and [synthetic runbook](HippoV2/examples/wiki-first/field-guide.md).
+The demo uses the built CLI to ingest and recall a fictional document. It checks what happens when the file stays the same and when a fact changes. This is a **real local Wiki operation** in a temporary workspace, not a simulated provider write. You don't need API keys, Docker, Ollama or OpenCode. It does not test Mem0 or Graphiti. [Watch the captioned replay](docs/media/wiki.gif) · [Read the verified run](HippoV2/examples/wiki-first/transcript.txt) and [synthetic runbook](HippoV2/examples/wiki-first/field-guide.md).
 
 ## How memory works
 
