@@ -1,0 +1,14 @@
+{
+  "policy_version": "1",
+  "weights": {
+    "live_authority": 40,
+    "stale_ledger": -20,
+    "hippo_managed": 10,
+    "exact_phrase": 60,
+    "all_terms": 35,
+    "partial_term": 1,
+    "scope_match": 20,
+    "project_match": 25,
+    "backend_temporal_score": 100
+  }
+}

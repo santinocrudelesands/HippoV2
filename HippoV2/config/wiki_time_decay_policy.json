@@ -1,0 +1,14 @@
+{
+  "policy_version": "1",
+  "lexical": { "coverage_weight": 0.75, "exact_phrase_weight": 0.25 },
+  "overdue_review_factor": 0.5,
+  "kinds": {
+    "source": { "strength_days": 90, "plateau_days": 14, "floor": 0.10 },
+    "concept": { "strength_days": 180, "plateau_days": 30, "floor": 0.20 },
+    "entity": { "strength_days": 180, "plateau_days": 30, "floor": 0.20 },
+    "project": { "strength_days": 180, "plateau_days": 30, "floor": 0.20 },
+    "procedure": { "strength_days": 120, "plateau_days": 30, "floor": 0.20 },
+    "troubleshooting": { "strength_days": 120, "plateau_days": 30, "floor": 0.20 },
+    "decision": { "strength_days": 365, "plateau_days": 90, "floor": 0.40 }
+  }
+}

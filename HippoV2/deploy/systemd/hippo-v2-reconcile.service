@@ -1,0 +1,13 @@
+[Unit]
+Description=HippoV2 reviewed reconciliation job
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/hippo/HippoV2
+EnvironmentFile=-/opt/hippo/HippoV2/.env
+EnvironmentFile=-/opt/hippo/HippoV2/.env.reconcile
+ExecStart=/usr/bin/node /opt/hippo/HippoV2/dist/reconcile-job.js
+TimeoutStartSec=30min
+UMask=0077
