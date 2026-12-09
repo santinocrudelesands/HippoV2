@@ -39,3 +39,7 @@ Managed deployment is [not yet supported](HippoV2/docs/operations/langsmith-depl
 [App guide](HippoV2/README.md) · [MCP tools](HippoV2/docs/reference/mcp-tools.md) · [Privacy](HippoV2/docs/operations/security-and-privacy.md) · [Troubleshooting](HippoV2/docs/development/cli-quickstart.md#troubleshooting)
 
 [Contributing](CONTRIBUTING.md) · [Private security reporting](SECURITY.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+
+## Licensing
+
+The original Hippo code and project artwork are under the root [MIT license](LICENSE). The bundled Graphiti MCP service is third-party Apache-2.0 code with local modifications; see its [license](HippoV2/provider/graphiti/mcp_server/LICENSE) and [provenance](HippoV2/provider/INVENTORY.md). These licenses apply to their respective files.
