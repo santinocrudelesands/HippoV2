@@ -88,7 +88,7 @@ Hippo records returned authority IDs in the ledger so archive, hard-delete, reco
 
 ### V2 Graphiti service
 
-HippoV2's Graphiti service is independent of the legacy `hippo/` tree. The Linux setup generates a private environment with a random Neo4j password and persistent XDG data paths. It is configured for the host's Ollama models: `qwen2.5:7b-instruct` for extraction and `nomic-embed-text:latest` for 768-dimensional embeddings. Start the self-contained Neo4j + Graphiti stack through `npm run setup:linux -- opencode`, or manually use the generated environment:
+HippoV2 uses its own Graphiti service. The Linux setup generates a private environment with a random Neo4j password and persistent XDG data paths. It is configured for the host's Ollama models: `qwen2.5:7b-instruct` for extraction and `nomic-embed-text:latest` for 768-dimensional embeddings. Start the self-contained Neo4j + Graphiti stack through `npm run setup:linux -- opencode`, or manually use the generated environment:
 
 ```bash
 docker compose --env-file "${XDG_CONFIG_HOME:-$HOME/.config}/hippo-v2/graphiti.env" -f docker-compose.graphiti.yml up -d --build
