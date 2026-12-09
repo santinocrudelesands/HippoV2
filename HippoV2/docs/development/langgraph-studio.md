@@ -7,7 +7,7 @@ HippoV2 exports its production workflows through `langgraph.json`. LangGraph Stu
 - Node.js 22
 - Dependencies installed with `npm install`
 - A browser signed into LangSmith
-- Run commands from the HippoV2 repository root
+- Run commands from the `HippoV2/` app directory (one level below the Git root)
 
 The visual-only workflow does not require Mem0 or Graphiti to be running. Executing authority-backed nodes does require their corresponding services and environment variables.
 
@@ -16,7 +16,7 @@ The visual-only workflow does not require Mem0 or Graphiti to be running. Execut
 For visualization and test runs, use an isolated writable workspace so Studio does not contend with the production MCP server or reconciliation job's single-writer lock:
 
 ```bash
-cd /opt/hippo/HippoV2
+cd HippoV2 # from the Git repository root
 HIPPO_MEMORY_HOME=.hippo-memory-studio npm run langgraph:dev -- --host 127.0.0.1 --no-browser
 ```
 
