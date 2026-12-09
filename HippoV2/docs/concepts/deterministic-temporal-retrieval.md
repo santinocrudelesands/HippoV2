@@ -4,7 +4,7 @@ HippoV2 uses deterministic temporal policy for Graphiti facts and Wiki documents
 
 ## Graphiti
 
-Configuration: `graphiti/mcp_server/config/time_decay_policy.json` (override with `GRAPHITI_TIME_DECAY_POLICY_PATH`). The strict loader rejects unknown keys, missing memory types, non-finite values, invalid floors, and invalid over-fetch settings.
+Configuration: `provider/graphiti/mcp_server/config/time_decay_policy.json` (override with `GRAPHITI_TIME_DECAY_POLICY_PATH`). The strict loader rejects unknown keys, missing memory types, non-finite values, invalid floors, and invalid over-fetch settings.
 
 For a fact:
 

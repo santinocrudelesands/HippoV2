@@ -21,7 +21,7 @@ services:
 
   graphiti-mcp:
     build:
-      context: ./graphiti/mcp_server
+      context: ./provider/graphiti/mcp_server
       dockerfile: docker/Dockerfile.standalone
     depends_on:
       neo4j:
@@ -44,7 +44,7 @@ services:
       EMBEDDER_DIMENSIONS: ${EMBEDDER_DIMENSIONS:-768}
       EMBEDDER_OPENAI_API_URL: ${EMBEDDER_OPENAI_API_URL:-http://host.docker.internal:11434/v1}
     volumes:
-      - ./graphiti/mcp_server/config/config-docker-neo4j.yaml:/app/mcp/config/config.yaml:ro
+      - ./provider/graphiti/mcp_server/config/config-docker-neo4j.yaml:/app/mcp/config/config.yaml:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped

@@ -1,0 +1,16 @@
+{
+  "policy_version": "1",
+  "overfetch_multiplier": 3,
+  "relevance_formula": "linear_rank_percentile",
+  "memory_types": {
+    "session": { "strength_days": 0.25, "plateau_days": 0, "floor": 0.0 },
+    "temporary_tool_output": { "strength_days": 1, "plateau_days": 0, "floor": 0.0 },
+    "bug_hypothesis": { "strength_days": 2, "plateau_days": 0, "floor": 0.0 },
+    "procedure": { "strength_days": 90, "plateau_days": 14, "floor": 0.15 },
+    "project_config": { "strength_days": 120, "plateau_days": 30, "floor": 0.15 },
+    "entity_fact": { "strength_days": 180, "plateau_days": 30, "floor": 0.10 },
+    "bug_root_cause": { "strength_days": 180, "plateau_days": 30, "floor": 0.20 },
+    "decision": { "strength_days": 365, "plateau_days": 90, "floor": 0.30 },
+    "preference": { "strength_days": 365, "plateau_days": 90, "floor": 0.30 }
+  }
+}
