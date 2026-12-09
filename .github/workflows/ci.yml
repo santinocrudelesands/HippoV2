@@ -30,7 +30,7 @@ jobs:
         run: python3 .github/check-links.py README.md HippoV2/README.md docs/choosing-and-migrating.md CONTRIBUTING.md SECURITY.md CHANGELOG.md .github/RELEASE-CHECKLIST.md
       - name: Check tracked provider inputs
         working-directory: .
-        run: test -f HippoV2/provider/graphiti/mcp_server/src/graphiti_mcp_server.py && test -f HippoV2/provider/graphiti/LICENSE
+        run: test -f HippoV2/provider/graphiti/mcp_server/src/graphiti_mcp_server.py && test -f HippoV2/provider/graphiti/mcp_server/LICENSE
       - name: Check provider Python syntax
         working-directory: .
         run: python3 -m compileall -q HippoV2/provider/graphiti/mcp_server/main.py HippoV2/provider/graphiti/mcp_server/src
