@@ -11,6 +11,8 @@ HippoV2 exports its production workflows through `langgraph.json`. LangGraph Stu
 
 The visual-only workflow does not require Mem0 or Graphiti to be running. Executing authority-backed nodes does require their corresponding services and environment variables.
 
+**Development dependency warning:** As of this source preview, `@langchain/langgraph-cli@1.9.0` brings in `extract-zip@2.0.1`, for which npm reports unresolved archive-traversal advisories, and `tar@7.5.24`. `npm audit --omit=dev` reports no production advisories, but a full audit still reports four high development-only findings. The published CLI versions do not offer a fix for the `extract-zip` path. Do not run this optional Studio tooling on untrusted projects or archives; reassess upstream fixes before any managed deployment.
+
 ## Start the visual server
 
 For visualization and test runs, use an isolated writable workspace so Studio does not contend with the production MCP server or reconciliation job's single-writer lock:
