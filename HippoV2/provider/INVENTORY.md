@@ -4,7 +4,7 @@ Base: [getzep/graphiti at `ff7e29ccd127d8d9721b5cbb2163a6407ef915fe`](https://gi
 
 ## Runtime and build inputs
 
-Standalone MCP code, defaults and dependency inputs. The local Dockerfile regenerates the lock during build; it does not install the root or HTTP server project.
+Standalone MCP code, defaults and dependency inputs. The Dockerfile installs from the committed `uv.lock` with `uv sync --locked --no-group dev`; it does not install the root or HTTP server project.
 
 ```text
 M mcp_server/config/config-docker-neo4j.yaml
