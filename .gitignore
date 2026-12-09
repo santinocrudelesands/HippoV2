@@ -1,0 +1,56 @@
+mem0/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+Neo4j-*-Created-*.txt
+
+# Dependencies and build outputs
+node_modules/
+**/node_modules/
+**/node_modules.backup.*/
+dist/
+**/dist/
+build/
+**/build/
+.next/
+**/.next/
+
+# Python caches
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+*.pyc
+
+# Python virtual environments
+.venv/
+**/.venv/
+venv/
+**/venv/
+
+# Local runtime state
+.hippo/
+
+# OS/editor noise
+.DS_Store
+**/.DS_Store
+
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+.opencode/
+.hermes/
+.hippo-memory/
+.langgraph_api/
+*.sqlite*
+*.log
+._*
+
+/HippoV2/graphiti/

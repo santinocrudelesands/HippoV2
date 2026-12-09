@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.reconcile
+!.env.reconcile.example
+.hippo-memory/
+
+# macOS AppleDouble metadata
+._*
+
+# LangGraph API
+.langgraph_api

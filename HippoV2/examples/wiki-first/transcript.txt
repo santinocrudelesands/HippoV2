@@ -1,0 +1,24 @@
+Local Wiki demo | selected fields from the built CLI
+
+> cli ingest field-guide.md
+ingested: field-guide (source)
+
+> cli wiki source-status
+source status: current
+
+> cli tool recall '{"query":"cobalt notebook","include_knowledge":true,"include_ledger_fallback":false}'
+knowledge_context: field-guide (source_backed)
+# Lantern field guide For the Lantern field survey, pack the cobalt notebook before leaving the station.
+
+> cli ingest field-guide.md
+same source: unchanged
+
+> cli ingest field-guide.md
+edited source: updated
+
+> cli tool recall '{"query":"amber lookout","include_knowledge":true,"include_ledger_fallback":false}'
+updated knowledge: field-guide (source_backed)
+# Lantern field guide For the Lantern field survey, pack the cobalt notebook before leaving the station. The field survey ends at the amber lookout.
+
+> cli wiki changes
+wiki changes: available
