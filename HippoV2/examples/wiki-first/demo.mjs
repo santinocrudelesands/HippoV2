@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, realpathSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, realpathSync, rmSync, appendFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +43,28 @@ try {
   assert.equal(hit.source_hash, ingest.page.source_hash);
   console.log(`knowledge_context: ${hit.title} (${hit.provenance_level})`);
   console.log(hit.snippet);
+
+  const unchanged = cli('ingest', fixture);
+  assert.equal(unchanged.status, 'unchanged');
+  assert.equal(unchanged.page.source_hash, ingest.page.source_hash);
+  console.log(`same source: ${unchanged.status}`);
+
+  appendFileSync(join(cwd, fixture), '\nThe field survey ends at the amber lookout.\n');
+  const updated = cli('ingest', fixture);
+  assert.equal(updated.status, 'updated');
+  assert.equal(updated.page.id, ingest.page.id);
+  assert.notEqual(updated.page.source_hash, ingest.page.source_hash);
+  console.log(`edited source: ${updated.status}`);
+
+  const changed = cli('tool', 'recall', JSON.stringify({ query: 'amber lookout', include_knowledge: true, include_ledger_fallback: false }));
+  const newHit = changed.knowledge_context.find((row) => row.id === ingest.page.id);
+  assert.ok(newHit?.snippet.includes('amber lookout'));
+  assert.equal(newHit.source_hash, updated.page.source_hash);
+  console.log(`updated knowledge: ${newHit.title} (${newHit.provenance_level})`);
+  console.log(newHit.snippet);
+  const history = cli('wiki', 'changes');
+  assert.ok(history, 'Wiki history should be available');
+  console.log('wiki changes: available');
 } finally {
   rmSync(cwd, { recursive: true, force: true });
 }
