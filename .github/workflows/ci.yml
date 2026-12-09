@@ -31,6 +31,9 @@ jobs:
       - name: Check tracked provider inputs
         working-directory: .
         run: test -f HippoV2/provider/graphiti/mcp_server/src/graphiti_mcp_server.py && test -f HippoV2/provider/graphiti/LICENSE
+      - name: Check provider Python syntax
+        working-directory: .
+        run: python3 -m compileall -q HippoV2/provider/graphiti/mcp_server/main.py HippoV2/provider/graphiti/mcp_server/src
       - name: Validate Compose configuration (no services started)
         working-directory: .
         env:
