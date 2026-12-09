@@ -142,3 +142,22 @@ test('Graphiti adapter queues memory without forcing an episode UUID, recovers r
   assert.equal(results[0]?.score_details?.final_score, 0.9);
   assert.equal(calls[3]?.args.temporal_mode, 'current');
 });
+
+
+test('Graphiti adapter rejects provider error payloads on add, search, and delete', async () => {
+  const errorResult = { content: [{ type: 'text', text: JSON.stringify({ error: 'Services not initialized' }) }] };
+  const adapter = new GraphitiMcpAdapter('http://localhost:8000/mcp', async () => errorResult);
+  await assert.rejects(adapter.add({ canonical_id: 'mem_001', content: 'Test content', metadata }), /Services not initialized/);
+  await assert.rejects(adapter.search('test', { query: 'test' }), /Services not initialized/);
+  await assert.rejects(adapter.delete({ episode_ids: ['episode_1'], fact_ids: [] }), /Services not initialized/);
+});
+
+test('Graphiti search uses the same scope group as a write without project ID', async () => {
+  const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+  const adapter = new GraphitiMcpAdapter('http://localhost:8000/mcp', async (_url, name, args) => {
+    calls.push({ name, args });
+    return { content: [{ type: 'text', text: JSON.stringify({ facts: [] }) }] };
+  });
+  await adapter.search('test', { query: 'test', scope: 'repo' });
+  assert.deepEqual(calls[0]?.args.group_ids, ['repo']);
+});

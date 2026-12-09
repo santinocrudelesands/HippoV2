@@ -102,7 +102,11 @@ function payload(result: unknown): unknown {
     return typeof value === 'string' ? [value] : [];
   }).join('\n').trim();
   if (!text) return result;
-  try { return JSON.parse(text) as unknown; } catch { return text; }
+  let parsed: unknown;
+  try { parsed = JSON.parse(text) as unknown; } catch { return text; }
+  const error = stringValue(object(parsed)?.error);
+  if (error) throw new Error(`Downstream MCP tool reported an error: ${error.slice(0, 240)}`);
+  return parsed;
 }
 
 function recordList(value: unknown, keys: string[]): Record<string, unknown>[] {
@@ -266,7 +270,7 @@ export class GraphitiMcpAdapter implements GraphitiAdapter {
   async add(input: { canonical_id: string; content: string; metadata: CanonicalMemoryMetadata }): Promise<{ episode_ids: string[]; fact_ids: string[] }> {
     const sourceDescription = `hippo-v2 canonical memory ${input.canonical_id}`;
     const groupId = input.metadata.project_id ?? input.metadata.scope;
-    await this.call(this.url, 'add_memory', {
+    payload(await this.call(this.url, 'add_memory', {
       name: input.metadata.title,
       episode_body: input.content,
       source: 'text',
@@ -275,14 +279,14 @@ export class GraphitiMcpAdapter implements GraphitiAdapter {
       reference_time: input.metadata.updated_at,
       memory_type: graphitiMemoryType(input.metadata.memory_type),
       custom_extraction_instructions: 'Extract concise facts in English only. Preserve exact IDs, command names, file paths, project names, and marker tokens unchanged.'
-    });
+    }));
     return this.recoverRefs(groupId, sourceDescription, input.content, input.metadata.title);
   }
 
   async search(query: string, context: RecallInput): Promise<BackendSearchResult[]> {
     const result = payload(await this.call(this.url, 'search_memory_facts', {
       query,
-      group_ids: context.project_id ? [context.project_id] : undefined,
+      group_ids: context.project_id ? [context.project_id] : context.scope && context.scope !== 'global' ? [context.scope] : undefined,
       max_facts: context.max_sources ?? 10,
       temporal_mode: context.temporal_mode ?? 'current'
     }));
@@ -313,8 +317,8 @@ export class GraphitiMcpAdapter implements GraphitiAdapter {
   }
 
   async delete(refs: { episode_ids: string[]; fact_ids: string[] }): Promise<void> {
-    await Promise.all(refs.fact_ids.map(async (uuid) => { await this.call(this.url, 'delete_entity_edge', { uuid }); }));
-    await Promise.all(refs.episode_ids.map(async (uuid) => { await this.call(this.url, 'delete_episode', { uuid }); }));
+    await Promise.all(refs.fact_ids.map(async (uuid) => { payload(await this.call(this.url, 'delete_entity_edge', { uuid })); }));
+    await Promise.all(refs.episode_ids.map(async (uuid) => { payload(await this.call(this.url, 'delete_episode', { uuid })); }));
   }
 }
 

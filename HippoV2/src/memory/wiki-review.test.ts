@@ -165,7 +165,8 @@ test('concurrent Wiki reviews serialize proposal and page lifecycle state', asyn
 
   assert.equal(results.filter((result) => result.status === 'fulfilled').length, 1);
   assert.equal(results.filter((result) => result.status === 'rejected').length, 1);
-  assert.equal(proposal.review_state, 'approved');
-  assert.equal(page?.review_state, 'approved');
+  // Either action may acquire the lock first; only the winner may change the proposal.
+  assert.ok(proposal.review_state === 'approved' || proposal.review_state === 'rejected');
+  assert.equal(page?.review_state, proposal.review_state === 'approved' ? 'approved' : undefined);
   await rm(parent, { recursive: true, force: true });
 });
