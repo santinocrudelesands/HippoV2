@@ -1,0 +1,37 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: HippoV2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: HippoV2/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Replay local Wiki demo
+        working-directory: HippoV2
+        run: npm run demo:wiki
+      - name: Check local links on the release path
+        working-directory: .
+        run: python3 .github/check-links.py README.md HippoV2/README.md docs/choosing-and-migrating.md CONTRIBUTING.md SECURITY.md CHANGELOG.md .github/RELEASE-CHECKLIST.md
+      - name: Validate Compose configuration (no services started)
+        working-directory: .
+        env:
+          NEO4J_PASSWORD: fixture
+          NEO4J_DATA_DIR: /tmp/demo-data
+          NEO4J_LOGS_DIR: /tmp/demo-logs
+        run: docker compose -f HippoV2/docker-compose.graphiti.yml config --quiet

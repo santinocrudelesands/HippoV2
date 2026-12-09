@@ -1,0 +1,11 @@
+# GitHub source release checklist
+
+A passing offline CI job does not approve publication. The maintainer must complete these gates before changing visibility or creating a release.
+
+- [ ] Confirm canonical repository, support window, license and redistribution rights (including logo, fixtures, third-party code and notices).
+- [ ] List every ref that would become public, including old branches and tags. Review full reachable history, release assets, generated files, plugin settings and examples for secrets, personal paths, logs and real memories. Earlier refs include Graphiti and historical V2 test fixtures. Inspect fixture payloads and prior revisions, including deleted tests, for real memories, private identifiers, paths and credentials. Do not just change the default branch of a private repo. If history is not cleared, keep it private and prepare a separately reviewed clean export.
+- [ ] Rotate any exposed credential; record remediation privately. Sign off on the exact commit, refs and artifact contents. Never attach scan output with sensitive values to a public issue.
+- [ ] Document Graphiti upstream revision, patches and Apache license/notice obligations. Do not advertise a working full-stack install until a clean checkout can fetch the pinned inputs and pass a synthetic write/read-back test. Record tested provider versions; label untested providers as such.
+- [ ] Re-run Linux Node 22 CI and the [offline demo](../CONTRIBUTING.md) on the release candidate from a clean clone. Check docs, relative links and any captioned clip/transcript against that run. Keep any live smoke test separate, opt-in and maintainer-approved, using disposable data and protected credentials, never PR jobs.
+- [ ] Enable and verify private vulnerability reporting. Set the GitHub description, relevant topics and a licensed social preview. Confirm the default branch and supported version in the README. Only add a CI badge for a passing hosted workflow.
+- [ ] Prepare notes from the [changelog](../CHANGELOG.md) stating prerequisites, changes, compatibility, known limits, demo command and backup/rollback steps. After maintainer approval, tag only the tested SHA. A source release does not require npm, GHCR, Pages, or a hosted memory endpoint.

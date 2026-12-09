@@ -4,48 +4,24 @@ Hippo V2 is a clean-slate, domain-authoritative memory MCP server. It does not i
 
 Mem0 owns live personal/profile memory, Graphiti owns live project/relational/temporal memory, and the Wiki owns ingested documents. Secure local Markdown is a durable operation ledger and recovery backup—not a universal live truth store.
 
-## What works
+## Try the local Wiki first
 
-- Secure Markdown operation ledger with pending/completed/failed state and backend references.
-- Ledger-first `remember`, with completion determined by the routed domain authority.
-- Bounded authority-routed `recall` across Mem0, Graphiti, and Wiki, plus explicit stale ledger fallback.
-- Proposal creation plus confirmation-gated approve/reject/archive/supersede/merge review.
-- Source-backed Markdown/text ingestion with secret scanning.
-- Deterministic Wiki source freshness, lint, catalog, generated index, and maintenance recommendations.
-- Separate evidence-backed Wiki-page proposals with confirmation-gated publication and provenance grades.
-- Structured Wiki lifecycle auditing plus generated human-readable change history.
-- Versioned deterministic Graphiti decay, Wiki freshness/lifecycle ranking, final recall fusion, and fixed tie-breakers. Time changes rank, never deletion.
-- LangGraph remember, recall, review, reconciliation, and forgetting workflows, exported for LangSmith Studio.
-- Safe archive/hard-delete preview/apply flow.
-- Backend reconciliation planning.
-- Local health checks and structured audit logging.
-- Stdio MCP tools for the workflows above.
-
-## Run
-
-- Node.js 22 (the LangGraph local server configuration targets Node 22).
-- `npm install`
-
-Then run:
+Use Node.js 22. From the repository root, `cd HippoV2` (the directory containing this README and `package.json`), then run:
 
 ```bash
-npm test
-npm run typecheck
+npm ci
 npm run build
-npm start
+npm run demo:wiki
 ```
 
-`npm start` launches the stdio MCP server; `npm run start:cli` launches the normal interactive CLI. After linking/installing, use commands like `hippo health`, `hippo remember ...`, and `hippo recall ...`. For both modes, client setup, Inspector usage, and first tool calls, see `docs/development/cli-quickstart.md`.
+The demo exercises local document ingestion and retrieval. It needs no API key, `.env`, OpenCode, Docker, Ollama, or running memory service. It does not verify Mem0 or Graphiti.
 
-For a clean Linux installation with OpenCode as the MCP client, use the prerequisite checker and bounded setup command:
+## Choose how to run Hippo
 
-```bash
-npm run build
-npm run setup:linux -- check
-npm run setup:linux -- opencode
-```
-
-The setup stores private state under XDG user directories, configures the built Hippo MCP entry without credentials, and starts a loopback-only Graphiti + Neo4j stack. See `docs/operations/linux-opencode-setup.md` for the supported contract, least-privilege Docker guidance, exact files changed, verification, and recovery.
+- **CLI:** Run `npm run start:cli`. For a single command, use `node dist/index.js cli tools`. See the [CLI quickstart](docs/development/cli-quickstart.md).
+- **Stdio MCP:** Configure your client to launch `node /absolute/path/to/dist/index.js mcp`. Set a working directory and private workspace as described in the [client setup](docs/development/cli-quickstart.md#7-configure-a-stdio-mcp-client). No global npm link is needed.
+- **Linux with OpenCode and local Graphiti:** Follow the [Linux setup guide](docs/operations/linux-opencode-setup.md). This optional installer writes user configuration and starts containers. It is not part of the Wiki demo.
+- **Check a live authority:** Follow the [opt-in write and recall walkthrough](docs/development/cli-quickstart.md#verify-a-live-authority-opt-in) against a test backend you control.
 
 ### Reviewed reconciliation job
 
@@ -63,7 +39,7 @@ cp .env.reconcile.example .env.reconcile
 
 Change `HIPPO_RECONCILE_REVIEW_MODEL` there to try another installed Ollama chat/instruct model. Set `HIPPO_RECONCILE_REVIEW_MODE=deterministic` to disable model calls. The model can only approve repairs that already pass deterministic guardrails; `uncheckable`, `orphan`, unsupported, and destructive suggestions are rejected.
 
-A user-level systemd timer is installed by `deploy/systemd/hippo-v2-reconcile.timer` and runs daily around 03:15 with a small randomized delay. Full configuration, installation, safety behavior, and troubleshooting are documented in `docs/operations/reconciliation-job.md`. Inspect it with:
+If you install and enable the optional `deploy/systemd/hippo-v2-reconcile.timer` user unit, it runs daily around 03:15 with a small randomized delay. Full configuration, installation, safety behavior, and troubleshooting are documented in `docs/operations/reconciliation-job.md`. Inspect it with:
 
 ```bash
 systemctl --user status hippo-v2-reconcile.timer
@@ -74,10 +50,10 @@ Set `HIPPO_MEMORY_HOME` to move the local workspace. It defaults to `.hippo-memo
 
 ## Configure domain authorities
 
-Hippo V2 automatically reads `HippoV2/.env` when started from `HippoV2/`; process environment variables take precedence. The committed safe reference is `HippoV2/.env.example`.
+Hippo reads `.env` from its process working directory. Process environment variables take precedence. Review `.env.example` before copying settings: a configured authority can receive memory content, and enabled LangSmith tracing can send traces when credentials are present.
 
 - Set `HIPPO_MEM0_API_KEY` to make Mem0 Cloud authoritative for personal/profile memory through `HIPPO_MEM0_MCP_URL` (default: `https://mcp.mem0.ai/mcp`).
-- Set `HIPPO_GRAPHITI_MCP_URL` to make Graphiti authoritative for project/relational/temporal memory (default local endpoint: `http://localhost:8000/mcp`). V2 owns its Graphiti source under `graphiti/`.
+- Set `HIPPO_GRAPHITI_MCP_URL` to make Graphiti authoritative for project/relational/temporal memory (default local endpoint: `http://localhost:8000/mcp`). V2 tracks the standalone Graphiti MCP provider under `provider/graphiti/mcp_server/`.
 - If a required authority is unset or unavailable, `remember` durably records a failed operation. It does not report the backup ledger as successful live memory.
 - Recall queries authorities by domain. Set `include_ledger_fallback: true` only when explicitly accepting possibly stale backup content.
 - Set `HIPPO_WIKI_TIME_DECAY_POLICY_PATH` and `HIPPO_RECALL_RANKING_POLICY_PATH` to override the committed, startup-validated policies in `config/`. Graphiti's separate service uses `GRAPHITI_TIME_DECAY_POLICY_PATH`.
@@ -148,7 +124,7 @@ The `remember` graph visibly separates normalization, classification/policy, dur
 
 ## Managed deployment
 
-A managed LangSmith Deployment is the preferred production runtime, but the durable operation ledger and audit journal must not live only on an ephemeral container filesystem. The near-term storage direction is persistent filesystem/NFS in strict single-writer mode, documented in `docs/operations/persistent-filesystem-storage.md`. Managed deployment requirements remain in `docs/operations/langsmith-deployment.md`.
+Managed LangSmith Deployment is designed, not supported. The durable operation ledger and audit journal must not live only on an ephemeral container filesystem. The near-term storage direction is persistent filesystem/NFS in strict single-writer mode, documented in `docs/operations/persistent-filesystem-storage.md`. See the [managed deployment gates](docs/operations/langsmith-deployment.md) for single-writer, restart, and restore requirements.
 
 ## Core rule
 
