@@ -53,7 +53,7 @@ Set `HIPPO_MEMORY_HOME` to move the local workspace. It defaults to `.hippo-memo
 Hippo reads `.env` from its process working directory. Process environment variables take precedence. Review `.env.example` before copying settings: a configured authority can receive memory content, and enabled LangSmith tracing can send traces when credentials are present.
 
 - Set `HIPPO_MEM0_API_KEY` to make Mem0 Cloud authoritative for personal/profile memory through `HIPPO_MEM0_MCP_URL` (default: `https://mcp.mem0.ai/mcp`).
-- Set `HIPPO_GRAPHITI_MCP_URL` to make Graphiti authoritative for project/relational/temporal memory (default local endpoint: `http://localhost:8000/mcp`). V2 tracks the standalone Graphiti MCP provider under `provider/graphiti/mcp_server/`.
+- Set `HIPPO_GRAPHITI_MCP_URL` to make Graphiti authoritative for project/relational/temporal memory (default local endpoint: `http://localhost:8000/mcp`). The tracked, independently licensed Graphiti service is under `provider/graphiti/mcp_server/`.
 - If a required authority is unset or unavailable, `remember` durably records a failed operation. It does not report the backup ledger as successful live memory.
 - Recall queries authorities by domain. Set `include_ledger_fallback: true` only when explicitly accepting possibly stale backup content.
 - Set `HIPPO_WIKI_TIME_DECAY_POLICY_PATH` and `HIPPO_RECALL_RANKING_POLICY_PATH` to override the committed, startup-validated policies in `config/`. Graphiti's separate service uses `GRAPHITI_TIME_DECAY_POLICY_PATH`.
