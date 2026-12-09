@@ -114,7 +114,7 @@ test('Compose gives the deferred Neo4j healthcheck access to its password', asyn
   assert.match(healthCommand, /NEO4J_AUTH/u);
 });
 
-test('Linux setup creates private state and environment files without embedding a default password', async () => {
+test('Linux setup creates private state and environment files without embedding a default password', { skip: process.platform !== 'linux' && 'requires the Linux installer' }, async () => {
   const root = await mkdtemp(join(tmpdir(), 'hippo-linux-setup-'));
   const projectRoot = join(root, 'checkout');
   const configHome = join(root, 'config');
@@ -154,7 +154,7 @@ test('Linux setup creates private state and environment files without embedding 
   assert.equal(result.composeFile, resolve(projectRoot, 'docker-compose.graphiti.yml'));
 });
 
-test('Linux setup rejects a symlinked OpenCode configuration file', async () => {
+test('Linux setup rejects a symlinked OpenCode configuration file', { skip: process.platform !== 'linux' && 'requires the Linux installer' }, async () => {
   const root = await mkdtemp(join(tmpdir(), 'hippo-linux-setup-link-'));
   const projectRoot = join(root, 'checkout');
   const target = join(root, 'target.json');
@@ -178,7 +178,7 @@ test('Linux setup rejects a symlinked OpenCode configuration file', async () => 
   assert.equal((await lstat(openCodeConfigPath)).isSymbolicLink(), true);
 });
 
-test('Linux setup rejects a symlinked private state directory', async () => {
+test('Linux setup rejects a symlinked private state directory', { skip: process.platform !== 'linux' && 'requires the Linux installer' }, async () => {
   const root = await mkdtemp(join(tmpdir(), 'hippo-linux-setup-state-link-'));
   const projectRoot = join(root, 'checkout');
   const stateHome = join(root, 'state');
@@ -200,7 +200,7 @@ test('Linux setup rejects a symlinked private state directory', async () => {
   );
 });
 
-test('force replaces only the OpenCode entry and preserves an existing Neo4j password', async () => {
+test('force replaces only the OpenCode entry and preserves an existing Neo4j password', { skip: process.platform !== 'linux' && 'requires the Linux installer' }, async () => {
   const root = await mkdtemp(join(tmpdir(), 'hippo-linux-setup-force-'));
   const projectRoot = join(root, 'checkout');
   const graphitiEnvPath = join(root, 'graphiti.env');

@@ -1,6 +1,6 @@
 # Linux setup for OpenCode
 
-This is the first supported universal HippoV2 installation path. It configures one Linux user, keeps runtime data outside the checkout, starts a loopback-only Graphiti stack, and registers HippoV2 as a global OpenCode MCP server.
+This optional setup is for Linux users who want OpenCode and a persistent local Graphiti service. For the local Wiki demo, skip this guide and follow the [README](../../README.md). It configures one Linux user, keeps runtime data outside the checkout, starts a loopback-only Graphiti stack, and registers HippoV2 as a global OpenCode MCP server.
 
 ## Contract
 
@@ -98,7 +98,7 @@ To prepare files without requiring or starting Docker/Ollama:
 npm run setup:linux -- opencode --no-start
 ```
 
-This mode deliberately skips Graphiti startup and live MCP verification.
+`--no-start` is **not a dry run**. It still writes the OpenCode config, private environment file, and XDG directories. It skips Graphiti startup and live MCP verification. Back up any existing OpenCode config before either setup mode if you need to preserve comments or formatting. A failed startup can leave prepared files or running containers; inspect the paths above and the Compose status below before retrying.
 
 ## 4. Verify from OpenCode
 

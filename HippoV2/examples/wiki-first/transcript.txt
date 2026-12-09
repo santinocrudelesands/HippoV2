@@ -1,0 +1,11 @@
+Local Wiki demo | selected fields from the built CLI
+
+> cli ingest field-guide.md
+ingested: field-guide (source)
+
+> cli wiki source-status
+source status: current
+
+> cli tool recall '{"query":"cobalt notebook","include_knowledge":true,"include_ledger_fallback":false}'
+knowledge_context: field-guide (source_backed)
+# Lantern field guide For the Lantern field survey, pack the cobalt notebook before leaving the station.

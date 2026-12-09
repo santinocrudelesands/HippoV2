@@ -4,36 +4,21 @@ Hippo V2 supports both a normal CLI and the original stdio MCP server. Both mode
 
 ## 1. Install and verify
 
-From the repository root:
+Use Node.js 22. From the repository root, change into `HippoV2/` (where `package.json` lives). Run the remaining commands there:
 
 ```bash
-npm install
-npm test
-npm run typecheck
+npm ci
 npm run build
+npm run demo:wiki
 ```
 
-Node.js 22 is the supported runtime target.
+The Wiki demo needs no runtime configuration. To run the development checks, use `npm run typecheck` and `npm test`.
 
-## 2. Configure local runtime
+## 2. Configure local runtime (optional)
 
-Create private runtime and reconciliation-review files from their committed templates:
+Normal CLI and MCP sessions create a workspace at `.hippo-memory` in the working directory by default. Set `HIPPO_MEMORY_HOME` to use another private path. Hippo reads `.env` from the working directory; the process environment takes precedence. No `.env` is required to use Wiki.
 
-```bash
-cp .env.example .env
-cp .env.reconcile.example .env.reconcile
-```
-
-`.env` holds workspace, authority, and LangSmith settings. `.env.reconcile` is a separate gitignored file for the optional Ollama review model, endpoint, mode, and timeout; edit `HIPPO_RECONCILE_REVIEW_MODEL` there when testing another installed chat/instruct model.
-
-Minimum useful settings:
-
-```bash
-HIPPO_MEMORY_HOME=.hippo-memory
-HIPPO_MEM0_MCP_URL=https://mcp.mem0.ai/mcp
-HIPPO_MEM0_API_KEY=
-HIPPO_GRAPHITI_MCP_URL=http://localhost:8000/mcp
-```
+Use `.env.example` as a reference, not as a required install step. Configure only the authorities you intend to contact. Keep tracing off (`LANGSMITH_TRACING=false`) unless you intend to send traces. Keep credentials in a private environment or a user-only, gitignored `.env`, not in commands or shared client config. `.env.reconcile` is only for the optional reconciliation reviewer.
 
 Rules of thumb:
 
@@ -41,6 +26,32 @@ Rules of thumb:
 - Project/temporal memories route to Graphiti, so start the local Graphiti MCP service before expecting project `remember` writes to complete.
 - If an authority is missing, Hippo journals the operation as failed instead of claiming the local ledger is live truth.
 - Set `HIPPO_MEMORY_HOME` to an absolute path if you want the ledger outside the repo.
+
+### Verify a live authority (opt-in)
+
+This check writes to a real backend. Use synthetic data and a disposable test account or service. A separate `HIPPO_MEMORY_HOME` isolates the local ledger, **not** the remote data. Do not point these commands at a production authority. Run only the branch you want to test:
+
+1. Configure `HIPPO_MEM0_API_KEY` for a test Mem0 account, or set `HIPPO_GRAPHITI_MCP_URL` to your test Graphiti MCP endpoint. Start Graphiti first if testing it. Leave unrelated services unconfigured.
+2. Run `node dist/index.js cli health`. Check the selected authority for errors; a writable ledger or a connected stdio client alone does not prove live storage works.
+3. Write and recall a synthetic marker. For Mem0:
+
+   ```bash
+   node dist/index.js cli tool remember '{"content":"I prefer cobalt notebooks for the Hippo smoke test.","scope":"global","source_refs":["explicit:user"]}'
+   node dist/index.js cli tool recall '{"query":"cobalt notebooks","authorities":["mem0"],"include_ledger_fallback":false}'
+   ```
+
+   For Graphiti:
+
+   ```bash
+   node dist/index.js cli tool remember '{"content":"Run npm test before pushing the cobalt demo project.","scope":"repo","project_id":"cobalt-demo","source_refs":["explicit:user"]}'
+   node dist/index.js cli tool recall '{"query":"cobalt demo project","scope":"repo","project_id":"cobalt-demo","authorities":["graphiti"],"include_ledger_fallback":false}'
+   ```
+
+4. Check `remember` for `status: "stored"`. In `recall.sources`, look for the matching content, the selected `backend`, `freshness: "live"`, and a `backend_reference`. If the result is missing, inspect `backend_errors` and retry recall after indexing. Do not enable ledger fallback to make the check pass.
+
+To check failure handling, keep the same disposable workspace but disable the test authority (remove its setting from both the environment and the working `.env`). Repeat `remember` with a different synthetic fact. For a routed authority write, expect `status: "stored_with_backend_errors"` and a backend error, not a completed live write. Repeat the earlier recall while the authority is disabled. Only by setting `include_ledger_fallback: true` can the earlier entry appear as `backend: "ledger"`, `freshness: "stale_backup"`; it is not proof of a live read.
+
+The test entry persists unless removed. Use `amnesia_preview` to inspect the exact managed entry before any confirmed removal; see the [tool reference](../reference/mcp-tools.md). Removing a local workspace does not delete a remote memory.
 
 ## 3. Use CLI mode
 
@@ -85,17 +96,17 @@ help
 exit
 ```
 
-One-shot CLI commands work too:
+One-shot commands do not need an installed binary:
 
 ```bash
-hippo cli health
-hippo cli remember I prefer concise project updates.
-hippo cli recall concise project updates
-hippo cli ingest docs/development/cli-quickstart.md
-hippo cli wiki lint
-hippo cli wiki index
-hippo cli wiki index --rebuild --confirmed
-hippo cli tool recall '{"query":"concise updates","include_ledger_fallback":true}'
+node dist/index.js cli health
+node dist/index.js cli remember I prefer concise project updates.
+node dist/index.js cli recall concise project updates
+node dist/index.js cli ingest docs/development/cli-quickstart.md
+node dist/index.js cli wiki lint
+node dist/index.js cli wiki index
+node dist/index.js cli wiki index --rebuild --confirmed
+node dist/index.js cli tool recall '{"query":"concise updates","include_ledger_fallback":true}'
 ```
 
 The shortcut forms also work from an installed binary:
@@ -166,33 +177,7 @@ npx @modelcontextprotocol/inspector npm run dev
 
 Then open the URL printed by Inspector, connect to the server, and call `health` first.
 
-Suggested first calls:
-
-```json
-{}
-```
-
-for `health`, then:
-
-```json
-{
-  "content": "I prefer concise project updates.",
-  "scope": "global",
-  "source_refs": ["explicit:user"]
-}
-```
-
-for `remember`, and:
-
-```json
-{
-  "query": "concise project updates",
-  "include_knowledge": true,
-  "include_ledger_fallback": true
-}
-```
-
-for `recall`.
+For a non-writing next call, try `classify_memory` with `{"content":"I prefer concise project updates.","scope":"global"}`. To test real writes, use the [opt-in verification steps](#verify-a-live-authority-opt-in).
 
 ## 7. Configure a stdio MCP client
 

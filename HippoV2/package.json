@@ -14,7 +14,8 @@
     "dev": "node --import tsx src/index.ts mcp",
     "dev:cli": "node --import tsx src/index.ts cli",
     "langgraph:dev": "langgraphjs dev",
-    "test": "bash -O globstar -c 'node --import tsx --test src/**/*.test.ts'",
+    "demo:wiki": "node examples/wiki-first/demo.mjs",
+    "test": "node scripts/test.mjs",
     "typecheck": "tsc --noEmit",
     "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
     "setup:linux": "node --import tsx src/setup-linux.ts",
@@ -34,5 +35,14 @@
     "@types/node": "^26.1.1",
     "tsx": "^4.23.1",
     "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/santinocrudelesands/HippoV2.git",
+    "directory": "HippoV2"
   }
 }
