@@ -1,3 +1,5 @@
+> **Modification notice:** HippoV2 modifications to getzep/graphiti upstream commit ff7e29ccd127d8d9721b5cbb2163a6407ef915fe (Apache-2.0 Section 4(b)).
+
 # Vendored Graphiti MCP provider
 
 This directory contains only the standalone MCP server from [getzep/graphiti](https://github.com/getzep/graphiti), based on commit `ff7e29ccd127d8d9721b5cbb2163a6407ef915fe`. The local ignored `graphiti/` checkout is not needed to build this image. See `../../INVENTORY.md` for the upstream comparison and local changes.

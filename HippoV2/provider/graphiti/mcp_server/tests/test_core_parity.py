@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# HippoV2 modifications to getzep/graphiti upstream commit ff7e29ccd127d8d9721b5cbb2163a6407ef915fe (Apache-2.0 Section 4(b)).
 """Unit tests for the MCP <-> graphiti-core parity wiring.
 
 These tests exercise the pure helper functions and the queue-service argument

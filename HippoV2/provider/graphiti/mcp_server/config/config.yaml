@@ -1,3 +1,4 @@
+# HippoV2 modifications to getzep/graphiti upstream commit ff7e29ccd127d8d9721b5cbb2163a6407ef915fe (Apache-2.0 Section 4(b)).
 # Graphiti MCP Server Configuration
 # This file supports environment variable expansion using ${VAR_NAME} or ${VAR_NAME:default_value}
 #

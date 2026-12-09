@@ -1,3 +1,4 @@
+# HippoV2 modifications to getzep/graphiti upstream commit ff7e29ccd127d8d9721b5cbb2163a6407ef915fe (Apache-2.0 Section 4(b)).
 """
 Pytest configuration for MCP server tests.
 This file prevents pytest from loading the parent project's conftest.py

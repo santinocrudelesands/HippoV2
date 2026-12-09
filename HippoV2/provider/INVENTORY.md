@@ -56,7 +56,7 @@ A server/tests/test_live_falkordb_int.py
 
 ## License
 
-Graphiti uses Apache-2.0, not Hippo’s MIT license. Both trees retain the upstream `LICENSE`. When redistributing, include that license, preserve applicable attribution notices and mark modified files. No upstream `NOTICE` file was present at this revision.
+Graphiti uses Apache-2.0, not Hippo’s MIT license. Both trees retain the upstream `LICENSE`. Every tracked file derived from and modified against the pinned upstream commit carries a prominent `HippoV2 modifications` notice with that commit. Unchanged upstream files remain untouched; locally added files are listed above. When redistributing, include that license and preserve applicable attribution notices. No upstream `NOTICE` file was present at this revision.
 
 ## Published standalone provider
 
